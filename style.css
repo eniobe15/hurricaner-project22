@@ -1,0 +1,1306 @@
+
+:root {
+  --navy: #071c2b;
+  --deep: #0b2b40;
+  --blue: #14516d;
+  --ocean: #247c98;
+  --light-blue: #dceef3;
+  --pale: #f2f7f8;
+  --white: #ffffff;
+  --ink: #142d3b;
+  --muted: #627985;
+  --line: #dce6e9;
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--white);
+  font-size: 18px;
+  line-height: 1.75;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+.progress-bar {
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 4px;
+  background: #48b7d0;
+}
+
+/* HEADER */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  height: 76px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(7, 28, 43, 0.97);
+  backdrop-filter: blur(12px);
+}
+
+.logo {
+  color: white;
+  text-decoration: none;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.logo span {
+  color: #55c1d8;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+
+.nav-links a {
+  color: #e0edf1;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: #65d0e3;
+}
+
+.menu-toggle {
+  display: none;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
+  min-height: 670px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #09283c;
+  color: white;
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(4, 22, 35, 0.95), rgba(4, 22, 35, 0.58)),
+    url("https://commons.wikimedia.org/wiki/Special:FilePath/Hurricane_Isabel_from_the_ISS.jpg")
+    center 45% / cover no-repeat;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: min(900px, 85%);
+  margin-left: 10%;
+  padding: 95px 0 120px;
+}
+
+.eyebrow {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  color: #62c7dc;
+}
+
+.team-names {
+  margin-top: 4px;
+  font-size: 18px;
+  color: #e2eef2;
+}
+
+.team-names span {
+  color: #64c9de;
+  padding: 0 8px;
+}
+
+.hero h1 {
+  margin-top: 28px;
+  font-family: var(--serif);
+  font-size: clamp(58px, 8vw, 100px);
+  line-height: 1.05;
+  letter-spacing: -2px;
+}
+
+.hero h1 em,
+h2 em {
+  color: #69c7dc;
+  font-style: normal;
+}
+
+.hero-description {
+  max-width: 590px;
+  margin-top: 25px;
+  color: #e0edf1;
+  font-size: 20px;
+  line-height: 1.8;
+}
+
+.primary-button {
+  display: inline-flex;
+  gap: 22px;
+  align-items: center;
+  margin-top: 35px;
+  padding: 15px 23px;
+  background: #65c4d8;
+  color: #082437;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 16px;
+  border-radius: 4px;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.primary-button:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+.hero-bottom {
+  position: absolute;
+  bottom: 25px;
+  left: 7%;
+  right: 7%;
+  display: flex;
+  justify-content: space-between;
+  color: #d6e5ea;
+  font-size: 13px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+/* SHARED SECTIONS */
+
+.section-pad {
+  padding: 105px 9%;
+}
+
+.section-number {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ocean);
+  font-size: 14px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 50px;
+  margin: 55px 0 45px;
+}
+
+.section-heading h2,
+.intro h2,
+.references h2 {
+  margin-top: 10px;
+  font-family: var(--serif);
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 1.2;
+  color: var(--navy);
+}
+
+.section-heading h2 em,
+.intro h2 em,
+.references h2 em {
+  color: var(--ocean);
+}
+
+.heading-description {
+  max-width: 400px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+/* INTRODUCTION */
+
+.intro {
+  background: var(--pale);
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 80px;
+  align-items: start;
+  padding: 55px 0;
+}
+
+.large-copy {
+  font-size: 24px;
+  line-height: 1.65;
+  font-weight: 600;
+  color: var(--deep);
+}
+
+.intro-grid p + p {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.fact-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid #cbdde2;
+  border-bottom: 1px solid #cbdde2;
+}
+
+.fact {
+  padding: 28px 20px;
+  border-right: 1px solid #cbdde2;
+  display: flex;
+  flex-direction: column;
+}
+
+.fact:last-child {
+  border-right: 0;
+}
+
+.fact strong {
+  color: var(--ocean);
+  font-family: var(--serif);
+  font-size: 48px;
+  line-height: 1.2;
+}
+
+.fact span {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+/* FORMATION */
+
+.formation {
+  background: white;
+}
+
+.formation-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 65px;
+  align-items: start;
+}
+
+.formation-visual {
+  position: sticky;
+  top: 110px;
+  min-height: 400px;
+  background: var(--deep);
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.formation-visual img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+}
+
+.visual-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 18px;
+  color: white;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 55px 1fr;
+  gap: 22px;
+  padding: 25px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.step-number {
+  color: var(--ocean);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.step h3 {
+  font-size: 22px;
+  color: var(--navy);
+  margin-bottom: 7px;
+}
+
+.step p {
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.season-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 65px;
+  padding: 35px;
+  background: var(--navy);
+  color: white;
+  border-radius: 7px;
+}
+
+.season-card h3 {
+  font-family: var(--serif);
+  font-size: 30px;
+  margin-top: 8px;
+}
+
+.season-card p {
+  color: #d5e5eb;
+  font-size: 17px;
+}
+
+/* LOCATIONS AND MAP */
+
+.locations {
+  background: var(--pale);
+}
+
+.map-layout {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 35px;
+  align-items: stretch;
+}
+
+.map-panel {
+  min-width: 0;
+  padding: 15px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+#hurricaneMap {
+  width: 100%;
+  height: 530px;
+  min-height: 400px;
+  background: #d9e9ed;
+  border-radius: 5px;
+  z-index: 1;
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  padding: 18px 8px 5px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.map-legend span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.atlantic-dot {
+  background: #177da5;
+}
+
+.pacific-dot {
+  background: #168a78;
+}
+
+.indian-dot {
+  background: #bd8134;
+}
+
+.map-note {
+  padding: 10px 8px 5px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.region-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.region-card {
+  flex: 1;
+  padding: 24px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+
+.region-label {
+  color: var(--ocean);
+  font-size: 13px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.region-card h3 {
+  margin: 8px 0;
+  color: var(--navy);
+  font-family: var(--serif);
+  font-size: 27px;
+}
+
+.region-card p {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.map-button {
+  margin-top: 15px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ocean);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.map-button:hover {
+  color: var(--navy);
+}
+
+.map-button span {
+  margin-left: 6px;
+}
+
+.conditions {
+  margin-top: 65px;
+  padding: 35px;
+  background: white;
+  border-radius: 8px;
+}
+
+.conditions h3 {
+  font-family: var(--serif);
+  font-size: 28px;
+  color: var(--navy);
+  margin-bottom: 25px;
+}
+
+.condition-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.condition-grid div {
+  padding: 18px;
+  background: var(--pale);
+  min-height: 115px;
+}
+
+.condition-grid strong {
+  display: block;
+  color: var(--ocean);
+  font-size: 17px;
+}
+
+.condition-grid span {
+  display: block;
+  margin-top: 8px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.conditions-note {
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+/* MAP POPUPS */
+
+.leaflet-popup-content-wrapper {
+  border-radius: 7px;
+}
+
+.leaflet-popup-content {
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.55;
+  min-width: 180px;
+}
+
+.leaflet-popup-content h3 {
+  color: var(--navy);
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.leaflet-popup-content p {
+  color: var(--muted);
+}
+
+/* HISTORY */
+
+.history {
+  background: white;
+}
+
+.history-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.history-card {
+  background: var(--pale);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.history-image {
+  position: relative;
+  height: 235px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0b2b40, #247c98);
+}
+
+.history-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.history-card:hover .history-image img {
+  transform: scale(1.04);
+}
+
+.storm-year {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  padding: 6px 12px;
+  background: white;
+  color: var(--navy);
+  border-radius: 3px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.history-content {
+  padding: 25px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.history-content h3 {
+  margin-top: 7px;
+  font-family: var(--serif);
+  font-size: 29px;
+  color: var(--navy);
+}
+
+.storm-date {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.storm-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0;
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.storm-stats div {
+  display: flex;
+  flex-direction: column;
+}
+
+.storm-stats strong {
+  color: var(--ocean);
+  font-size: 17px;
+}
+
+.storm-stats span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.history-content > p:not(.eyebrow):not(.storm-date) {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.history-card details {
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.history-card summary {
+  padding-top: 15px;
+  color: var(--ocean);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.history-card details p {
+  padding-top: 12px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.research-note {
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* EFFECTS */
+
+.effects {
+  background: var(--pale);
+}
+
+.effects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.effect-card {
+  padding: 28px;
+  min-height: 255px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+
+.effect-feature {
+  background: var(--navy);
+  color: white;
+}
+
+.effect-number {
+  color: var(--ocean);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.effect-feature .effect-number {
+  color: #6bcce0;
+}
+
+.effect-card h3 {
+  margin: 13px 0;
+  font-family: var(--serif);
+  font-size: 27px;
+  color: var(--navy);
+}
+
+.effect-feature h3 {
+  color: white;
+}
+
+.effect-card p,
+.effect-card li {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.effect-feature p,
+.effect-feature li {
+  color: #d6e4e9;
+}
+
+.effect-card ul {
+  padding-left: 20px;
+  margin-top: 12px;
+}
+
+.after-storm {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+  margin-top: 45px;
+  padding: 35px;
+  background: #dceef3;
+  border-radius: 7px;
+}
+
+.after-storm h3 {
+  margin-top: 8px;
+  font-family: var(--serif);
+  font-size: 30px;
+  color: var(--navy);
+  line-height: 1.35;
+}
+
+.after-storm > p {
+  color: var(--deep);
+  font-size: 17px;
+}
+
+/* PREPARATION */
+
+.preparation {
+  background: white;
+}
+
+.prep-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.forecast-panel,
+.checklist-panel {
+  padding: 35px;
+  border-radius: 8px;
+}
+
+.forecast-panel {
+  background: var(--navy);
+  color: white;
+}
+
+.forecast-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #4a9db4;
+  border-radius: 50%;
+  color: #6bcce0;
+  font-weight: 800;
+}
+
+.forecast-panel h3,
+.checklist-panel h3 {
+  margin: 20px 0;
+  font-family: var(--serif);
+  font-size: 31px;
+}
+
+.forecast-panel > p {
+  margin-bottom: 15px;
+  color: #d6e4e9;
+  font-size: 17px;
+}
+
+.forecast-detail {
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #34566a;
+}
+
+.forecast-detail strong {
+  color: #70cfe1;
+  font-size: 18px;
+}
+
+.forecast-detail span {
+  color: #d6e4e9;
+  font-size: 15px;
+}
+
+.checklist-panel {
+  background: var(--pale);
+}
+
+.checklist-panel h3 {
+  color: var(--navy);
+}
+
+.check-item {
+  display: grid;
+  grid-template-columns: 35px 1fr;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.check-item span {
+  color: var(--ocean);
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.check-item p {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.community-banner {
+  margin-top: 30px;
+  padding: 35px;
+  background: #dceef3;
+  border-left: 5px solid var(--ocean);
+}
+
+.community-banner h3 {
+  font-family: var(--serif);
+  color: var(--navy);
+  font-size: 29px;
+}
+
+.community-banner p {
+  margin-top: 8px;
+  color: var(--deep);
+  font-size: 17px;
+}
+
+/* CONCLUSION */
+
+.conclusion {
+  padding: 105px 10%;
+  text-align: center;
+  background:
+    linear-gradient(rgba(5, 26, 40, 0.93), rgba(5, 26, 40, 0.93)),
+    url("https://commons.wikimedia.org/wiki/Special:FilePath/Hurricane_Isabel_from_the_ISS.jpg")
+    center / cover;
+  color: white;
+}
+
+.conclusion h2 {
+  margin: 20px auto;
+  max-width: 850px;
+  font-family: var(--serif);
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.25;
+}
+
+.conclusion > p:last-child {
+  max-width: 750px;
+  margin: auto;
+  color: #d7e7eb;
+  font-size: 19px;
+}
+
+/* REFERENCES */
+
+.references {
+  background: var(--pale);
+}
+
+.references h2 {
+  margin-top: 35px;
+}
+
+.reference-intro {
+  margin: 15px 0 35px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.reference-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+}
+
+.reference-columns h3 {
+  margin: 25px 0 12px;
+  color: var(--navy);
+  font-family: var(--serif);
+  font-size: 24px;
+}
+
+.reference-columns ol {
+  padding-left: 25px;
+}
+
+.reference-columns li {
+  padding: 7px 0 7px 5px;
+  color: var(--muted);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.reference-columns a {
+  color: var(--ocean);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.reference-columns a:hover {
+  color: var(--navy);
+}
+
+/* FOOTER */
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 30px 8%;
+  background: var(--navy);
+  color: white;
+}
+
+.footer p {
+  color: #d6e4e9;
+  font-size: 15px;
+}
+
+.back-top {
+  color: #6bcce0;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* IMAGE FALLBACK */
+
+.image-fallback {
+  background:
+    radial-gradient(ellipse at 65% 35%, rgba(92, 192, 211, 0.55), transparent 35%),
+    linear-gradient(135deg, #071c2b, #14516d 60%, #247c98);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+  .nav-links {
+    gap: 15px;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+  }
+
+  .section-pad {
+    padding: 80px 6%;
+  }
+
+  .map-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .region-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .history-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  body {
+    font-size: 17px;
+  }
+
+  .header {
+    height: 68px;
+    padding: 0 6%;
+  }
+
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .menu-toggle span {
+    width: 25px;
+    height: 2px;
+    background: white;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    padding: 20px 6%;
+    background: var(--navy);
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 8px 0;
+    font-size: 16px;
+  }
+
+  .hero {
+    min-height: 620px;
+  }
+
+  .hero-content {
+    margin-left: 7%;
+    width: 86%;
+  }
+
+  .hero h1 {
+    font-size: 58px;
+  }
+
+  .hero-description {
+    font-size: 18px;
+  }
+
+  .section-pad {
+    padding: 70px 6%;
+  }
+
+  .section-heading,
+  .intro-grid,
+  .formation-layout,
+  .season-card,
+  .after-storm,
+  .prep-layout,
+  .reference-columns {
+    grid-template-columns: 1fr;
+    display: grid;
+    gap: 25px;
+  }
+
+  .section-heading {
+    margin: 35px 0;
+  }
+
+  .section-heading h2,
+  .intro h2,
+  .references h2 {
+    font-size: 39px;
+  }
+
+  .intro-grid {
+    padding: 35px 0;
+  }
+
+  .large-copy {
+    font-size: 21px;
+  }
+
+  .fact strong {
+    font-size: 38px;
+  }
+
+  .fact {
+    padding: 20px 10px;
+  }
+
+  .fact span {
+    font-size: 13px;
+  }
+
+  .formation-visual {
+    position: relative;
+    top: auto;
+    min-height: 280px;
+  }
+
+  .formation-visual img {
+    height: 280px;
+  }
+
+  #hurricaneMap {
+    height: 420px;
+  }
+
+  .region-list {
+    grid-template-columns: 1fr;
+  }
+
+  .condition-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .history-grid,
+  .effects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .history-image {
+    height: 260px;
+  }
+
+  .footer {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .conclusion {
+    padding: 75px 7%;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero h1 {
+    font-size: 48px;
+  }
+
+  .condition-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .fact-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .fact {
+    border-right: 0;
+    border-bottom: 1px solid #cbdde2;
+  }
+
+  .fact:last-child {
+    border-bottom: 0;
+  }
+
+  .map-legend {
+    gap: 12px;
+    font-size: 13px;
+  }
+}
+
+/* HISTORICAL HURRICANE VIDEO */
+
+.history-video {
+  margin-top: 65px;
+  padding: 35px;
+  background: var(--navy);
+  border-radius: 9px;
+  color: white;
+}
+
+.video-heading {
+  margin-bottom: 25px;
+}
+
+.video-heading h3 {
+  margin-top: 8px;
+  font-family: var(--serif);
+  font-size: 32px;
+  color: white;
+}
+
+.video-heading > p:last-child {
+  margin-top: 10px;
+  max-width: 700px;
+  color: #d6e4e9;
+  font-size: 17px;
+}
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 7px;
+  background: #000;
+}
+
+.video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-credit {
+  margin-top: 15px;
+  color: #b8d1dc;
+  font-size: 14px;
+}
+
+.safety-panel {
+  width: 100%;
+}
+
+.checklist-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 35px;
+}
+
+@media (max-width: 650px) {
+  .history-video {
+    padding: 20px;
+  }
+
+  .checklist-grid {
+    grid-template-columns: 1fr;
+  }
+}

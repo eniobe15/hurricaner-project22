@@ -1,0 +1,562 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Project | Hurricanes</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="header">
+    <a href="#home" class="logo">OUR PROJECT<span>.</span></a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#formation">Formation</a>
+      <a href="#locations">Locations</a>
+      <a href="#history">History</a>
+      <a href="#effects">Effects</a>
+      <a href="#preparation">Preparation</a>
+      <a href="#references">Sources</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-image"></div>
+      <div class="hero-content">
+        <p class="eyebrow">BY</p>
+        <p class="team-names">Eni <span>·</span> Olivia <span>·</span> Elizabeth</p>
+
+        <h1>Understanding<br><em>Hurricanes.</em></h1>
+
+        <p class="hero-description">
+          Discover how hurricanes develop, where they occur, and how they affect people and the environment.
+        </p>
+
+        <a href="#formation" class="primary-button">Explore the research <span>↓</span></a>
+      </div>
+      <div class="hero-bottom">
+        <span>HURRICANES</span>
+        <span>01 — 06</span>
+      </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="intro section-pad">
+      <div class="section-number">01 / INTRODUCTION</div>
+      <div class="intro-grid">
+        <h2>What is a <em>hurricane?</em></h2>
+        <div>
+          <p class="large-copy">
+            Hurricanes are powerful tropical cyclones that form over warm ocean water. They are low-pressure weather systems with rotating winds and organized thunderstorms.
+          </p>
+         
+        </div>
+      </div>
+      <div class="fact-strip">
+        <div class="fact">
+          <strong>74</strong>
+          <span>MPH minimum sustained wind speed</span>
+        </div>
+        <div class="fact">
+          <strong>5</strong>
+          <span>Hurricane categories</span>
+        </div>
+        <div class="fact">
+          <strong>6</strong>
+          <span>Years before names are reused</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMATION -->
+    <section class="formation section-pad" id="formation">
+      <div class="section-number">02 / HOW THEY FORM</div>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">FROM OCEAN TO STORM</p>
+          <h2>How hurricanes <em>form</em></h2>
+        </div>
+        <p class="heading-description">
+          Hurricanes need specific ocean and atmospheric conditions to develop and become stronger.
+        </p>
+      </div>
+
+      <div class="formation-layout">
+        <div class="formation-visual">
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Hurricane_Isabel_from_the_ISS.jpg"
+            alt="Satellite view of Hurricane Isabel"
+            onerror="this.parentElement.classList.add('image-fallback'); this.style.display='none';"
+          >
+          <div class="visual-caption">A hurricane viewed from space</div>
+        </div>
+
+        <div class="steps">
+          <article class="step">
+            <span class="step-number">01</span>
+            <div>
+              <h3>Warm ocean water</h3>
+             
+            </div>
+          </article>
+
+          <article class="step">
+            <span class="step-number">02</span>
+            <div>
+              <h3>Warm, moist air rises</h3>
+            
+            </div>
+          </article>
+
+          <article class="step">
+            <span class="step-number">03</span>
+            <div>
+              <h3>Air moves inward</h3>
+             
+            </div>
+          </article>
+
+          <article class="step">
+            <span class="step-number">04</span>
+            <div>
+              <h3>The storm rotates</h3>
+             
+            </div>
+          </article>
+
+          <article class="step">
+            <span class="step-number">05</span>
+            <div>
+              <h3>A hurricane develops</h3>
+            
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="season-card">
+        <div>
+          <p class="eyebrow">ATLANTIC HURRICANE SEASON</p>
+          <h3>June 1 — November 30</h3>
+        </div>
+        <p>
+          The Atlantic hurricane season officially runs from June 1 to November 30. Storm names are reused on a six-year rotation unless a name is retired.
+        </p>
+      </div>
+    </section>
+
+    <!-- LOCATIONS -->
+    <section class="locations section-pad" id="locations">
+      <div class="section-number">03 / GEOGRAPHIC DISTRIBUTION</div>
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">WHERE THEY HAPPEN</p>
+          <h2>Geographic Locations:<br><em>Where Do Hurricanes Occur?</em></h2>
+        </div>
+        <p class="heading-description">
+          Tropical cyclones occur in different ocean basins around the world. They are given different names depending on the region.
+        </p>
+      </div>
+
+      <div class="map-layout">
+        <div class="map-panel">
+          <div id="hurricaneMap" aria-label="Interactive map of tropical cyclone regions"></div>
+          <div class="map-legend">
+            <span><i class="legend-dot atlantic-dot"></i> Atlantic</span>
+            <span><i class="legend-dot pacific-dot"></i> Pacific</span>
+            <span><i class="legend-dot indian-dot"></i> Indian Ocean</span>
+          </div>
+          <p class="map-note">Highlighted areas show approximate regions where tropical cyclones can occur, not exact storm paths.</p>
+        </div>
+
+        <div class="region-list">
+          <article class="region-card">
+            <span class="region-label">REGION 01</span>
+            <h3>Pacific Ocean</h3>
+           
+            <button class="map-button" data-location="pacific">Explore Pacific region <span>→</span></button>
+          </article>
+
+          <article class="region-card">
+            <span class="region-label">REGION 02</span>
+            <h3>Indian Ocean</h3>
+           
+            <button class="map-button" data-location="indian">Explore Indian Ocean <span>→</span></button>
+          </article>
+
+          <article class="region-card">
+            <span class="region-label">REGION 03</span>
+            <h3>Atlantic Ocean</h3>
+           
+            <button class="map-button" data-location="atlantic">Explore Atlantic region <span>→</span></button>
+          </article>
+        </div>
+      </div>
+
+      <div class="conditions">
+        <h3>What conditions affect where hurricanes occur?</h3>
+        <div class="condition-grid">
+          <div><strong>01</strong><span>Warm ocean water</span></div>
+          <div><strong>02</strong><span>Earth's rotation</span></div>
+          <div><strong>03</strong><span>Weather disturbances</span></div>
+          <div><strong>04</strong><span>Low wind shear</span></div>
+          <div><strong>05</strong><span>Moist air and suitable atmospheric conditions</span></div>
+        </div>
+        <p class="conditions-note">
+          Warm North Atlantic water, mid-level moisture, African easterly waves, Sahel precipitation, and dust can all influence Atlantic hurricane activity.
+        </p>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="history section-pad" id="history">
+      <div class="section-number">04 / HISTORICAL EVENTS</div>
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">STORMS THAT MADE HISTORY</p>
+          <h2>Three major <em>hurricanes</em></h2>
+        </div>
+        <p class="heading-description">
+          These three storms demonstrate how hurricanes can affect communities, infrastructure, and economies.
+        </p>
+      </div>
+
+      <div class="history-grid">
+
+        <article class="history-card">
+          <div class="history-image">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Hurricane_Katrina_August_28_2005_NASA.jpg"
+              alt="Satellite image of Hurricane Katrina"
+              loading="lazy"
+              onerror="this.parentElement.classList.add('image-fallback'); this.style.display='none';"
+            >
+            <span class="storm-year">2005</span>
+          </div>
+          <div class="history-content">
+            <p class="eyebrow">UNITED STATES</p>
+            <h3>Hurricane Katrina</h3>
+            <p class="storm-date">August 29, 2005</p>
+            <div class="storm-stats">
+              <div><strong>Category 3</strong><span>At landfall</span></div>
+              <div><strong>120 mph</strong><span>Approx. winds</span></div>
+            </div>
+           
+            <details>
+              <summary>Read more about Katrina</summary>
+              
+            </details>
+          </div>
+        </article>
+
+        <article class="history-card">
+          <div class="history-image">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Hurricane_Melissa_2025.jpg"
+              alt="Satellite image of Hurricane Melissa"
+              loading="lazy"
+              onerror="this.parentElement.classList.add('image-fallback'); this.style.display='none';"
+            >
+            <span class="storm-year">2025</span>
+          </div>
+          <div class="history-content">
+            <p class="eyebrow">JAMAICA & CARIBBEAN</p>
+            <h3>Hurricane Melissa</h3>
+            <p class="storm-date">October 28, 2025</p>
+            <div class="storm-stats">
+              <div><strong>Category 5</strong><span>At landfall</span></div>
+              <div><strong>Jamaica</strong><span>Major impact</span></div>
+            </div>
+          
+            <details>
+              <summary>Read more about Melissa</summary>
+              
+            </details>
+          </div>
+        </article>
+
+        <article class="history-card">
+          <div class="history-image">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Hurricane_Sandy_2012.jpg"
+              alt="Satellite image of Hurricane Sandy"
+              loading="lazy"
+              onerror="this.parentElement.classList.add('image-fallback'); this.style.display='none';"
+            >
+            <span class="storm-year">2012</span>
+          </div>
+          <div class="history-content">
+            <p class="eyebrow">CARIBBEAN & UNITED STATES</p>
+            <h3>Hurricane Sandy</h3>
+            <p class="storm-date">October 29, 2012</p>
+            <div class="storm-stats">
+              <div><strong>80 mph</strong><span>At landfall</span></div>
+              <div><strong>$70B+</strong><span>Damage</span></div>
+            </div>
+           
+            <details>
+              <summary>Read more about Sandy</summary>
+              
+            </details>
+          </div>
+        </article>
+
+      </div>
+      <p class="research-note">Historical figures are presented from the research collected for this project.</p>
+
+
+<div class="history-video">
+  <div class="video-heading">
+    <p class="eyebrow">WATCH & LEARN</p>
+    <h3>Historical Hurricanes & Notable Events</h3>
+    <p>
+      Watch NASA's short documentary about Hurricane Katrina
+      and see how satellite images helped scientists understand
+      the storm and its effects.
+    </p>
+  </div>
+
+  <div class="video-frame">
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/muImprcHrE8"
+      title="NASA - Katrina Retrospective"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <p class="video-credit">
+    NASA Goddard Space Flight Center · Approximately 3 minutes
+  </p>
+</div>
+
+
+    </section>
+
+    <!-- EFFECTS -->
+    <section class="effects section-pad" id="effects">
+      <div class="section-number">05 / IMPACTS</div>
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE CONSEQUENCES</p>
+          <h2>The effects of <em>hurricanes</em></h2>
+        </div>
+        <p class="heading-description">
+          Hurricanes can affect human safety, buildings, agriculture, wildlife, the environment, and the economy.
+        </p>
+      </div>
+
+      <div class="effects-grid">
+        <article class="effect-card effect-feature">
+          <span class="effect-number">01</span>
+          <h3>Human safety</h3>
+          
+          <ul>
+            <li>Flooded homes and roads</li>
+            <li>Power outages and dangerous debris</li>
+            <li>Contaminated floodwater</li>
+          </ul>
+        </article>
+
+        <article class="effect-card">
+          <span class="effect-number">02</span>
+          <h3>Infrastructure</h3>
+          <p>
+            Water can enter buildings, damage structures, and weaken materials. Severe storms can also damage roads, bridges, and utilities.
+          </p>
+        </article>
+
+        <article class="effect-card">
+          <span class="effect-number">03</span>
+          <h3>Agriculture</h3>
+          <p>
+            High winds and flooding can destroy crops, damage greenhouses, and disrupt access to water, electricity, workers, and transportation.
+          </p>
+        </article>
+
+        <article class="effect-card">
+          <span class="effect-number">04</span>
+          <h3>Animals and marine life</h3>
+          <p>
+            Strong waves and ocean mixing can damage coral, change water salinity, and move muddy water into marine habitats. Beach erosion can also affect nesting birds.
+          </p>
+        </article>
+
+        <article class="effect-card">
+          <span class="effect-number">05</span>
+          <h3>The economy</h3>
+          <p>
+            Hurricanes can interrupt supply chains, affect jobs and businesses, and increase government spending on emergency response and rebuilding.
+          </p>
+        </article>
+
+        <article class="effect-card">
+          <span class="effect-number">06</span>
+          <h3>Environmental damage</h3>
+          <p>
+            Flooding can spread sewage, saltwater, chemicals, and other contaminants. Long-term impacts can include soil and groundwater damage, erosion, and mold.
+          </p>
+        </article>
+      </div>
+
+      <div class="after-storm">
+        <div>
+          <p class="eyebrow">AFTER THE STORM</p>
+          <h3>Risks can continue even after the hurricane passes.</h3>
+        </div>
+        <p>
+          Downed power lines, gas leaks, unstable debris, contaminated water, and carbon monoxide from generators or grills can create additional dangers. Wildlife may also be displaced from its habitat.
+        </p>
+      </div>
+    </section>
+
+    <!-- PREPARATION -->
+    <section class="preparation section-pad" id="preparation">
+      <div class="section-number">06 / PREPARATION & FORECASTING</div>
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">BEFORE, DURING & AFTER</p>
+          <h2>How communities <em>prepare</em></h2>
+        </div>
+        <p class="heading-description">
+          Forecasting, preparation, and community support can help reduce the risks hurricanes create.
+        </p>
+      </div>
+
+    
+
+
+        
+
+        <div class="checklist-panel">
+          <p class="eyebrow">SAFETY MEASURES</p>
+          <h3>Ways to prepare</h3>
+
+          <div class="check-item">
+            <span>01</span>
+            <p>Prepare an emergency kit with important supplies.</p>
+          </div>
+          <div class="check-item">
+            <span>02</span>
+            <p>Monitor weather forecasts and official warnings.</p>
+          </div>
+          <div class="check-item">
+            <span>03</span>
+            <p>Secure loose outdoor objects before the storm.</p>
+          </div>
+          <div class="check-item">
+            <span>04</span>
+            <p>Keep a vehicle fueled and follow evacuation instructions.</p>
+          </div>
+          <div class="check-item">
+            <span>05</span>
+            <p>Protect windows and doors where possible.</p>
+          </div>
+          <div class="check-item">
+            <span>06</span>
+            <p>Build structures designed to better withstand wind and flooding.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="community-banner">
+        <h3>Preparation is a community effort.</h3>
+        <p>
+          Emergency services, local organizations, governments, and neighbours can work together to share information, coordinate support, and help people prepare.
+        </p>
+      </div>
+    </section>
+
+    <!-- CONCLUSION -->
+    <section class="conclusion">
+      <p class="eyebrow">FINAL THOUGHT</p>
+      <h2>Understanding the storm<br>helps us prepare for its impact.</h2>
+      <p>
+        Hurricanes are natural weather systems. However, unsafe living conditions, poverty, and a lack of preparation can make their effects on people and communities worse.
+      </p>
+    </section>
+
+    <!-- REFERENCES -->
+    <section class="references section-pad" id="references">
+      <div class="section-number">REFERENCES / RESEARCH SOURCES</div>
+      <h2>Where our information <em>came from</em></h2>
+      <p class="reference-intro">The following sources were used to research the information in this project.</p>
+
+      <div class="reference-columns">
+        <div>
+          <h3>Hurricane formation and locations</h3>
+          <ol>
+            <li><a href="https://oceanservice.noaa.gov/facts/hurricane.html" target="_blank" rel="noopener">NOAA Ocean Service — What is a hurricane?</a></li>
+            <li><a href="https://shelterboxcanada.org/disasters-explained/hurricanes/" target="_blank" rel="noopener">ShelterBox Canada — Hurricanes</a></li>
+            <li><a href="https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/hurricanes/location" target="_blank" rel="noopener">Met Office — Location of tropical cyclones</a></li>
+            <li><a href="https://climate.ncsu.edu/learn/hurricanes/science/" target="_blank" rel="noopener">NC Climate Education — Tropical Storm Science</a></li>
+            <li><a href="https://seasonalhurricanepredictions.bsc.es/background-information/climate-factors" target="_blank" rel="noopener">Climate Factors — Seasonal Hurricane Predictions</a></li>
+          </ol>
+
+          <h3>Historical hurricanes</h3>
+          <ol start="6">
+            <li><a href="https://64parishes.org/entry/hurricane-katrina" target="_blank" rel="noopener">64 Parishes — Hurricane Katrina</a></li>
+            <li><a href="https://globalmedic.ca/hurricane-melissa/" target="_blank" rel="noopener">GlobalMedic — Hurricane Melissa Response</a></li>
+            <li><a href="https://www.weather.gov/okx/hurricanesandy5year" target="_blank" rel="noopener">National Weather Service — Hurricane Sandy</a></li>
+            <li><a href="https://www.aljazeera.com/news/2012/11/1/sandy-remarkable-in-so-many-ways" target="_blank" rel="noopener">Al Jazeera — Sandy: Remarkable in so many ways</a></li>
+          </ol>
+        </div>
+
+        <div>
+          <h3>Effects and impacts</h3>
+          <ol start="10">
+            <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7967478/" target="_blank" rel="noopener">Perspectives on the Health Effects of Hurricanes</a></li>
+            <li><a href="https://www.momscleanairforce.org/resources/health-impacts-of-hurricanes/" target="_blank" rel="noopener">Moms Clean Air Force — How Hurricanes Harm Health</a></li>
+            <li><a href="https://www.weather.gov/wrn/hurricane-hazards" target="_blank" rel="noopener">National Weather Service — Hurricane Hazards</a></li>
+            <li><a href="https://fieldreport.caes.uga.edu/publications/C1353/hurricane-and-storm-damage-to-greenhouses-and-greenhouse-crops/" target="_blank" rel="noopener">University of Georgia — Hurricane and Storm Damage</a></li>
+            <li><a href="https://pubmed.ncbi.nlm.nih.gov/20958584/" target="_blank" rel="noopener">PubMed — Research article</a></li>
+            <li><a href="https://oceanservice.noaa.gov/facts/hurricanes-sea-life.html" target="_blank" rel="noopener">NOAA — Hurricanes and Sea Life</a></li>
+            <li><a href="https://hurricanescience.org/society/impacts/communityperspective/index.html" target="_blank" rel="noopener">Hurricane Science — Community Impacts</a></li>
+            <li><a href="https://www.niehs.nih.gov/health/kids/topics/natural-world/wildlife/ecology/hurricanes" target="_blank" rel="noopener">NIEHS — Hurricanes and Wildlife</a></li>
+          </ol>
+
+          <h3>Forecasting and preparation</h3>
+          <ol start="18">
+            <li><a href="https://www.noaa.gov/explainers/hurricane-forecasting" target="_blank" rel="noopener">NOAA — Hurricane Forecasting</a></li>
+            <li><a href="https://www.weather.gov/safety/hurricane-ww" target="_blank" rel="noopener">National Weather Service — Hurricane Watches and Warnings</a></li>
+            <li><a href="https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/hurricanes/how-prepare.html" target="_blank" rel="noopener">Government of Canada — Hurricanes: Get Prepared</a></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <a href="#home" class="logo">OUR PROJECT<span>.</span></a>
+    <p>Eni · Olivia · Elizabeth</p>
+    <a href="#home" class="back-top">Back to top ↑</a>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
